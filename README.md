@@ -52,6 +52,26 @@ Workshop A/Build Android Platform Smoke APK
 
 `WorkshopHit` 位于 User Layer 8。C 的射线只检测该物理层。
 
+## 共享 BMW M4 G82 Blender 参考资料
+
+仓库在以下目录提供一套无交互的 Blender 5.3.1 参考资料，五位成员拉取 `main` 后均可直接使用：
+
+```text
+Reference/BMW_M4_G82_Blender/
+```
+
+包含：
+
+- `BMW_M4_G82_Competition_Black.blend`：可编辑静态汽车工程。
+- `renders/BMW_M4_G82_black_hero.png`：前侧棚拍主视角。
+- `BMW_M4_G82_black_8view_check.png`：八视图建模参考板。
+- `README.md`、`BMW_M4_G82_CREDITS.md` 和 `LICENSE`。
+- `THIRD_PARTY/hang0611-code/`：原始模型的许可与署名。
+
+B 可以把 M4 的车头轮廓、引擎盖、车漆和摄影棚作为自制工位的外观参考，也可以复制到仓库外的工作副本后继续改造。该目录故意不放在 Unity `Assets/` 下，避免编辑器自动调用 Blender 导入而生成无关资产。正式接入 Unity 前应由 B 检查尺寸、材质、授权和性能，再导出适用的 FBX 或 Prefab。
+
+原始车身基础由 hang0611-code 制作，采用 CC BY 4.0；修改、分享或再发布时必须保留署名和许可链接，且不得暗示 BMW 官方认可。
+
 ## 目标玩法
 
 三步首演：
