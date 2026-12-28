@@ -17,11 +17,9 @@
 
 ## 核心提交与 Pull Request
 
-合入 `main` 后补充：
-
-- A 个人平台核心提交链接。
-- A 平台 Pull Request 链接。
-- 合入后的短提交号。
+- [A 个人平台核心提交 681bba9](https://github.com/mo-tianyi/V8WorkshopVR/commit/681bba967974d48969c276f3d8fbd8751195e102)
+- [A 平台 Pull Request #1](https://github.com/mo-tianyi/V8WorkshopVR/pull/1)
+- 合并提交：`ce498ab`，使用 Create a merge commit 保留原始功能提交。
 
 ## 复现与证据
 
