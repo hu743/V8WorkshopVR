@@ -1,0 +1,11 @@
+*.cs text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.asset text eol=lf
+*.fbx binary
+*.blend binary
+*.png binary
+*.jpg binary
+**/Assembly.asset binary

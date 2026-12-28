@@ -1,2 +1,99 @@
 # V8WorkshopVR
-Unity 2022.3 and PICO Neo 3 guided V8 engine disassembly course project
+
+Unity 2022.3 与 PICO Neo 3 的 V8 发动机引导拆卸课程项目。五人分别负责平台与总装、建模、手柄交互、流程逻辑和中文引导。
+
+> 当前仓库处于 A 平台基线阶段。B/C/D/E 的正式模型、交互、流程和引导模块合入后再更新“完整演示状态”。
+
+## 当前状态
+
+| 模块 | 负责人 | 状态 |
+|---|---|---|
+| Public 仓库、Unity/Android/PICO 基线、主场景、平台测试包 | A | 已完成平台候选版 |
+| 车间、车盖、V8、线束、工作台和姿态点 | B | 待提交 |
+| 右手射线、命中区和单次选择 | C | 待提交 |
+| `WorkshopFlow`、顺序、动作和复位 | D | 待提交 |
+| 中文、箭头、高亮与真机测试 | E | 待提交 |
+
+## 环境
+
+- Unity：`2022.3.62f3c1`
+- 模板：3D Built-In
+- Input System：`1.14.0`
+- XR Interaction Toolkit：`2.6.4`
+- XR Plug-in Management：`4.4.0`
+- TextMeshPro：`3.0.7`
+- PICO Integration：`2.5.3`，固定到官方提交 `b316cb8b53e8b6d602af90e7bcc00b316eda60e1`
+- Android：IL2CPP、ARM64、Minimum API 29、OpenGLES3、Multiview、72Hz
+
+官方 PICO 包通过 `Packages/manifest.json` 的固定 Git 地址恢复，不在仓库中保存某位同学的本地绝对路径。
+
+## 打开工程
+
+1. 将仓库克隆到纯英文路径，例如 `D:\VR\V8WorkshopVR`。
+2. 安装 Unity Hub 与 Unity `2022.3.62f3c1`。
+3. 用 Unity Hub 添加仓库根目录，确保该目录同时包含 `Assets`、`Packages` 和 `ProjectSettings`。
+4. 首次打开时等待 Package Manager 从固定版本恢复依赖。
+5. 打开 `Assets/Workshop/Main/Workshop.unity`。
+
+Android 工具链对中文路径存在限制，请勿把 Unity 工程放在中文目录。
+
+## A 的平台场景
+
+- `Assets/Workshop/Main/Workshop.unity`：带地面、灯、占位车头、临时预览相机的主场景基线。
+- `Assets/Workshop/Tests/A/A_PlatformSmoke.unity`：带地面、方块、唯一 XR 相机与 `PXR_Manager` 的平台启动测试场景。
+- `Assets/Workshop/Platform/Editor/AProjectSetup.cs`：可重复执行的 A 平台配置和构建工具。
+
+Unity 菜单：
+
+```text
+Workshop A/Configure Project and Create Scenes
+Workshop A/Build Android Platform Smoke APK
+```
+
+`WorkshopHit` 位于 User Layer 8。C 的射线只检测该物理层。
+
+## 目标玩法
+
+三步首演：
+
+1. 打开引擎盖。
+2. 将 V8 发动机总成取出并移动到工作台。
+3. 拆下点火线束总成并放入 1 号托盘。
+4. 随时选择蓝色重置牌恢复初始状态。
+
+六步完整版在首演成功后增加 `Ignition1`、`Rail` 和 `Injector1`。
+
+## 协作规则
+
+- 只由 A 修改 `Assets/Workshop/Main/`、`Packages/`、`ProjectSettings/` 和公共 XR 配置。
+- B 只修改 `Assets/Workshop/Art/`、`Tests/B/`、`Docs/B/`。
+- C 只修改 `Assets/Workshop/XR/`、`Tests/C/`、`Docs/C/`。
+- D 只修改 `Assets/Workshop/Flow/`、`Tests/D/`、`Docs/D/`。
+- E 只修改 `Assets/Workshop/Guide/`、`Tests/E/`、`Docs/E/`。
+- 每项工作从最新 `main` 新建 `feat/<字母>-<主题>` 分支，通过 Pull Request 合入。
+- 使用 `Create a merge commit`，保留每位作者的原始提交。
+- 不提交 `Library/`、`Temp/`、`Builds/`、密钥、签名、设备序列号或授权不明资源。
+
+## A 的首次验证方法
+
+```powershell
+$adb = "C:\Program Files\Unity\Hub\Editor\2022.3.62f3c1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe"
+& $adb devices
+& $adb install -r ".\Builds\V8Workshop-platform-smoke.apk"
+```
+
+构建报告写入 `Builds/platform_build_report.json`，该目录不进入 Git。
+
+## 贡献索引
+
+| 成员 | 核心模块 | 贡献记录 |
+|---|---|---|
+| A | 仓库、平台、Android/PICO、总装 | `Docs/A/Contribution.md` |
+| B | 车间和 V8 模型 | 待提交 |
+| C | 手柄射线和命中区 | 待提交 |
+| D | 流程、移动与复位 | 待提交 |
+| E | 中文引导与真机验收 | 待提交 |
+
+## 许可与公开范围
+
+仓库只公开有权再分发的代码、自制或已确认许可的资源。原始 V8 素材公开范围由 B 核实后写入 `Docs/B/Assets.md`。第三方资源和 SDK 保留各自许可，不因放入本项目而改变。
